@@ -1,0 +1,365 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morph Lounge</title>
+    <link rel="stylesheet" href="2.js">
+</head>
+<body>
+    <div class="title-bar">
+  <h1>Morph Lounge</h1>
+  <img class="coin" src="https://i.postimg.cc/rw7gqXcV/8cd3c27a96c00fe6a769ca850758a959-removebg-preview.png" alt="">
+</div>
+<p class="undertitle">Complete quiz-quests and become a master 🎓</p>
+
+
+
+
+<div id="balance">
+  <span>Balance</span>
+  <span class="amount">{coins}</span>
+</div>
+
+<script>
+    // Load coins from localStorage
+    let coins = parseInt(localStorage.getItem("coins")) || 0;
+    document.querySelector("#balance .amount").textContent = coins;
+</script>
+
+<a href="3.html">
+<div class="startbutton">
+    <h3>Complete Quests</h3>
+    <p>Start completing quests and earn coins!</p>
+</div>
+</a>
+
+<div class="avatars">
+    <h3>Recive new avatars</h3>
+    <p>Coming soon!</p>
+</div>
+
+<div class="create">
+    <h3>Create your own quiz</h3>
+    <p>Coming soon! 🤫</p>
+</div>
+
+
+
+
+    <style>
+        :root {
+  /* 🎯 Brand Colors */
+  --color-bg: #0f172a;           /* deep navy */
+  --color-surface: #1e293b;      /* cards */
+  --color-primary: #6366f1;      /* indigo (main brand) */
+  --color-secondary: #22c55e;    /* green (success/coins) */
+  --color-accent: #38bdf8;       /* cyan (interactive) */
+  --color-danger: #ef4444;       /* wrong answers */
+
+  /* 🪙 Gamification */
+  --color-coin: #facc15;         /* gold */
+  --color-xp: #a78bfa;           /* purple XP */
+
+  /* ✍️ Text */
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --text-dark: #020617;
+
+  /* 📐 Layout */
+  --radius: 14px;
+  --radius-small: 8px;
+  --padding: 1rem;
+
+  /* 🌟 Effects */
+  --glow-primary: 0 0 10px rgba(99, 102, 241, 0.6);
+  --glow-accent: 0 0 10px rgba(56, 189, 248, 0.6);
+
+  /* 🔤 Fonts */
+  --font-main: 'Inter', sans-serif;
+  --font-display: 'Poppins', sans-serif;
+
+  /* ⚡ Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-smooth: 0.3s ease;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-main);
+  color: var(--text-main);
+
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  background: linear-gradient(-45deg, #0f172a, #020617, #1e293b, #020617);
+  background-size: 400% 400%;
+  animation: gradientFlow 15s ease infinite;
+}
+
+/* 🌊 Smooth gradient movement */
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: -1;
+  opacity: 0.4;
+}
+
+body::before {
+  background: #6366f1;
+  top: -100px;
+  left: -100px;
+  animation: float1 18s ease-in-out infinite;
+}
+
+body::after {
+  background: #38bdf8;
+  bottom: -150px;
+  right: -150px;
+  animation: float2 22s ease-in-out infinite;
+}
+
+@keyframes float1 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(200px, 100px); }
+}
+
+@keyframes float2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-150px, -120px); }
+}
+
+
+/* 🧠 Headings */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  margin: 0 0 0.5em 0;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+}
+
+/* 🔥 Main Title */
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+
+  /* ✅ Required combo */
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  /* ✅ This is critical */
+  color: transparent;
+
+  /* Optional glow */
+  text-shadow: 0 0 12px rgba(99, 102, 241, 0.4);
+  text-align: center;
+}
+
+/* ✨ Section Titles */
+h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--color-accent);
+
+  text-shadow: 0 0 8px rgba(56, 189, 248, 0.3);
+}
+
+/* 📘 Subsections */
+h3 {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--text-main);
+
+  opacity: 0.9;
+}
+
+/* 📖 Paragraphs */
+p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+
+  max-width: 65ch; /* keeps text readable */
+  margin-bottom: 1em;
+}
+
+/* 💡 Optional hover effect for headings (feels interactive) */
+h1:hover, h2:hover {
+  filter: brightness(1.2);
+  transition: var(--transition-fast);
+}
+
+.title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* keeps it centered overall */
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.coin {
+  width: 45px;
+  height: 40px;
+  animation: spin 4s linear infinite;
+}
+
+/* 🔄 Spin animation (you forgot to define it) */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.coin {
+  width: 45px;
+  height: 45px;
+  animation: spin 4s linear infinite;
+  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.6));
+}
+
+.coin:hover {
+  transform: scale(1.15) rotate(10deg);
+  transition: var(--transition-fast);
+}
+
+.undertitle {
+    text-align: center;
+    position: relative;
+    left: 325px;
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+    text-shadow: 0 0 4px rgba(148, 163, 184, 0.5);
+}
+
+#balance {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  padding: 14px 18px;
+  border-radius: var(--radius);
+
+  width: 280px;
+  margin: 20px auto;
+
+  /* depth */
+  box-shadow: 
+    0 8px 20px rgba(0, 0, 0, 0.4),
+    inset 0 0 10px rgba(99, 102, 241, 0.15);
+
+  /* subtle border glow */
+  border: 1px solid rgba(99, 102, 241, 0.2);
+
+  backdrop-filter: blur(6px);
+  transition: var(--transition-smooth);
+}
+
+#balance span:first-child {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+#balance .amount {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--color-coin);
+  text-shadow: 0 0 8px rgba(250, 204, 21, 0.5);
+}
+
+.startbutton {
+    background: rgba(0,0,0,0.6);
+    padding: 20px;
+    width: 400px;
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: var(--glow-soft);
+    cursor: pointer;
+}
+.startbutton:hover {
+    transform: scale(1.05);
+    transition: var(--transition-smooth);
+}
+input {
+    width: 100%;
+    margin: 5px 0;
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    background: #111;
+    color: white;
+}
+
+.reward-popup {
+  position: fixed;
+  top: 70%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+  color: var(--color-coin);
+  text-shadow: 0 0 12px gold;
+  animation: pop 1s ease forwards;
+}
+
+@keyframes pop {
+  0% { opacity: 0; transform: translate(-50%, -20%) scale(0.5); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+  100% { opacity: 0; transform: translate(-50%, -80%) scale(1); }
+}
+
+a {
+    text-decoration: none;
+}
+
+.avatars {
+    background: rgba(0,0,0,0.6);
+    padding: 20px;
+    width: 400px;
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: var(--glow-soft);
+    cursor: pointer;
+}
+.avatars:hover {
+    transform: scale(1.05);
+    transition: var(--transition-smooth);
+}
+
+
+.create {
+       background: rgba(255, 50, 50, 0.6);
+    padding: 20px;
+    width: 400px;
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: var(--glow-soft);
+    cursor: pointer;
+}
+.create:hover {
+    transform: scale(1.05);
+    transition: var(--transition-smooth);
+}
+
+
+
+    </style>
+
+
+
+
+</body>
+</html>

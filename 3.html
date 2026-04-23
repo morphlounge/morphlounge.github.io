@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Morph Lounge - Quiz</title>
+
+<style>
+:root {
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-primary: #6366f1;
+  --color-accent: #38bdf8;
+  --color-coin: #facc15;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --radius: 14px;
+  --transition-fast: 0.15s ease;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(-45deg, #0f172a, #020617, #1e293b);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 🪙 Balance */
+#balance {
+  margin-top: 20px;
+  background: var(--color-surface);
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.amount {
+  color: var(--color-coin);
+  font-weight: bold;
+}
+
+/* ❓ Quiz box */
+.quiz-box {
+  margin-top: 40px;
+  background: var(--color-surface);
+  padding: 20px;
+  border-radius: var(--radius);
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+}
+
+#question {
+  margin-bottom: 20px;
+}
+
+/* 🔘 Answers */
+#answers button {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #0f172a;
+  color: white;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+#answers button:hover {
+  background: var(--color-primary);
+}
+
+/* 💥 popup */
+.reward-popup {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+  color: var(--color-coin);
+  animation: pop 1s ease forwards;
+}
+
+@keyframes pop {
+  0% { opacity: 0; transform: translate(-50%, -20%) scale(0.5); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+  100% { opacity: 0; transform: translate(-50%, -80%) scale(1); }
+}
+
+/* 🔙 back button */
+a {
+  margin-top: 20px;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🪙 BALANCE -->
+<div id="balance">
+  <span>Balance:</span>
+  <span class="amount">0</span>
+</div>
+
+<!-- ❓ QUIZ -->
+<div class="quiz-box">
+  <h2 id="question">Loading...</h2>
+  <div id="answers"></div>
+</div>
+
+<a href="1.html">⬅ Back</a>
+
+<script>
+let coins = parseInt(localStorage.getItem("coins")) || 0;
+
+/* update balance UI */
+document.querySelector(".amount").textContent = coins;
+
+/* 🧠 QUESTIONS */
+const questions = [
+  {
+    question: "What is 7²?",
+    answers: ["49", "42", "56"],
+    correct: "49",
+    reward: 1
+  },
+  {
+    question: "What organ pumps blood?",
+    answers: ["Heart", "Lung", "Brain"],
+    correct: "Heart",
+    reward: 1
+  },
+  {
+    question: "Solve: 3x = 21",
+    answers: ["7", "6", "8"],
+    correct: "7",
+    reward: 3
+  },
+  {
+    question: "What gas do plants produce?",
+    answers: ["Oxygen", "Carbon Dioxide", "Nitrogen"],
+    correct: "Oxygen",
+    reward: 3
+  },
+  {
+    question: "What is 25% of 240?",
+    answers: ["60", "50", "40"],
+    correct: "60",
+    reward: 5
+  }
+];
+
+let currentQuestion;
+
+/* 🎲 load question */
+function loadQuestion() {
+  currentQuestion = questions[Math.floor(Math.random() * questions.length)];
+
+  document.getElementById("question").textContent = currentQuestion.question;
+
+  const answersDiv = document.getElementById("answers");
+  answersDiv.innerHTML = "";
+
+  currentQuestion.answers.forEach(answer => {
+    const btn = document.createElement("button");
+    btn.textContent = answer;
+
+    btn.onclick = () => checkAnswer(answer, btn);
+
+    answersDiv.appendChild(btn);
+  });
+}
+
+/* ⚙️ check answer */
+function checkAnswer(answer, btn) {
+  const buttons = document.querySelectorAll("#answers button");
+  buttons.forEach(b => b.disabled = true);
+
+  if (answer === currentQuestion.correct) {
+    coins += currentQuestion.reward;
+    localStorage.setItem("coins", coins);
+
+    btn.style.background = "green";
+    showReward(`+${currentQuestion.reward} 🪙`);
+  } else {
+    btn.style.background = "red";
+  }
+
+  document.querySelector(".amount").textContent = coins;
+
+  setTimeout(loadQuestion, 1500);
+}
+
+/* 💥 reward popup */
+function showReward(text) {
+  const popup = document.createElement("div");
+  popup.className = "reward-popup";
+  popup.textContent = text;
+
+  document.body.appendChild(popup);
+
+  setTimeout(() => popup.remove(), 1000);
+}
+
+/* start */
+loadQuestion();
+</script>
+
+</body>
+</html>
